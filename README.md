@@ -16,7 +16,7 @@ You need a Cheaper Inference account.
 **Claude Code**
 
 ```sh
-claude plugin install cheaper-inference --marketplace cheaper-inference/plugin
+claude plugin install cheaper-inference --marketplace cheaper-inference/cheaper-inference-plugin
 ```
 
 **Codex**
@@ -29,7 +29,7 @@ codex mcp login cheaper-inference
 **Gemini CLI**
 
 ```sh
-gemini extensions install https://github.com/cheaper-inference/plugin
+gemini extensions install https://github.com/cheaper-inference/cheaper-inference-plugin
 ```
 
 **Cursor, VS Code, Windsurf, Antigravity and other tools**

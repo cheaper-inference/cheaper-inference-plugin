@@ -15,7 +15,7 @@
     "url": "https://www.cheaperinference.com"
   },
   "homepage": "https://www.cheaperinference.com",
-  "repository": "https://github.com/cheaper-inference/plugin",
+  "repository": "https://github.com/cheaper-inference/cheaper-inference-plugin",
   "keywords": [
     "llm",
     "inference",
