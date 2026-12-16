@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cheaper-inference",
+  "displayName": "Cheaper Inference",
+  "version": "1.0.0",
+  "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show my usage and savings for the last 7 days",
+    "Compare what this job costs on cheaper models",
+    "Find prompts in this repo that could be cheaper"
+  ],
+  "author": {
+    "name": "Cheaper Inference",
+    "url": "https://www.cheaperinference.com"
+  },
+  "homepage": "https://www.cheaperinference.com",
+  "repository": "https://github.com/cheaper-inference/plugin",
+  "keywords": [
+    "llm",
+    "inference",
+    "cost",
+    "savings",
+    "prompts"
+  ],
+  "license": "MIT"
+}

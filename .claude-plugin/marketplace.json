@@ -1,0 +1,14 @@
+{
+  "name": "cheaperinference",
+  "owner": {
+    "name": "Cheaper Inference"
+  },
+  "plugins": [
+    {
+      "name": "cheaper-inference",
+      "source": "./",
+      "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool."
+    }
+  ],
+  "description": "Cheaper Inference for Claude Code."
+}

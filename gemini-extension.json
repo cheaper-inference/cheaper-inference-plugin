@@ -1,0 +1,10 @@
+{
+  "name": "cheaper-inference",
+  "version": "1.0.0",
+  "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
+  "mcpServers": {
+    "cheaper-inference": {
+      "httpUrl": "https://api.cheaperinference.com/mcp"
+    }
+  }
+}

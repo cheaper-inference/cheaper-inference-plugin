@@ -1,0 +1,27 @@
+{
+  "name": "cheaper-inference",
+  "displayName": "Cheaper Inference",
+  "version": "1.0.0",
+  "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
+  "author": {
+    "name": "Cheaper Inference",
+    "url": "https://www.cheaperinference.com"
+  },
+  "homepage": "https://www.cheaperinference.com",
+  "repository": "https://github.com/cheaper-inference/plugin",
+  "keywords": [
+    "llm",
+    "inference",
+    "cost",
+    "savings",
+    "prompts"
+  ],
+  "mcpServers": {
+    "cheaper-inference": {
+      "type": "http",
+      "url": "https://api.cheaperinference.com/mcp"
+    }
+  },
+  "privacyPolicyUrl": "https://www.cheaperinference.com/legal/privacy",
+  "license": "MIT"
+}
