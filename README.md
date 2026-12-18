@@ -21,6 +21,7 @@ The audit never starts inference. The hosted MCP tool `start_free_benchmark` ret
 
 | Client | Setup |
 | --- | --- |
+| goose | [Install the custom provider](integrations/goose/) for streaming chat and tool use. |
 | OpenCode | [Generate a provider configuration](integrations/opencode/) from the catalog. |
 | OmniRoute | Choose [Cheaper Inference](https://github.com/cheaper-inference/OmniRoute/blob/HEAD/docs/reference/PROVIDER_REFERENCE.md) in Providers, add your key and refresh models. The alias is `cinf`. |
 | OpenClaw | [Install the provider](integrations/openclaw/) and discover models with your key. |
