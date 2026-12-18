@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { config } from './generate.mjs';
+import { select } from '../../skills/cheaper-inference/scripts/models.mjs';
 
 const row = {
   id: 'lab/model', context_length: 1048576, max_output_tokens: 131072, features: ['image-input'],
@@ -31,5 +32,15 @@ test('only advertises unconditional context premiums', () => {
 test('never replaces the catalog with invalid or ambiguous models', () => {
   for (const rows of [[], [row, row], [{ ...row, id: '__proto__' }], [{ ...row, output_per_million: null }]]) {
     assert.throws(() => config(rows));
+  }
+});
+
+test('uses the explicit vision flag from the full discovery pipeline', () => {
+  for (const vision of [true, false]) {
+    const catalog = { models: [{ ...row, model_type: 'text', supports_vision: vision,
+      supported_endpoints: ['/v1/chat/completions'], supports_streaming: true,
+      features: vision ? ['tool-use'] : ['tool-use', 'image-input'] }] };
+    const models = config(select(catalog, { tools: true, stream: true })).providers.cheaperinference.models;
+    assert.equal(models[row.id].capabilities.input.includes('image'), vision);
   }
 });

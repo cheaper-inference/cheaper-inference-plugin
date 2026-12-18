@@ -40,7 +40,7 @@ export function config(rows) {
       limit: { context, output: Math.min(context, output) },
       capabilities: {
         tools: true,
-        input: row.features?.includes('image-input') ? ['text', 'image'] : ['text'],
+        input: (row.supports_vision ?? row.features?.includes('image-input')) ? ['text', 'image'] : ['text'],
         output: ['text'],
       },
       cost: tiered ? [cost, { ...price(high), tier: { type: 'context', size } }] : cost,

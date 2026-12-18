@@ -29,6 +29,7 @@ export function select(catalog, { endpoint = 'chat', model, tools, stream, visio
     context_length: row.context_length,
     max_output_tokens: row.max_output_tokens,
     supports_streaming: row.supports_streaming,
+    supports_vision: row.supports_vision,
     features: row.features,
     input_per_million: row.input_per_million,
     output_per_million: row.output_per_million,
