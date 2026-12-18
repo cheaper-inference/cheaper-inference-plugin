@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "cheaper-inference",
   "displayName": "Cheaper Inference",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

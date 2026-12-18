@@ -7,9 +7,32 @@ Use your [Cheaper Inference](https://www.cheaperinference.com) account from your
 - search the docs
 - optimize prompts with Prompt Studio
 
-This repository holds only the install files. The server runs at `https://api.cheaperinference.com/mcp`.
+The hosted MCP server runs at `https://api.cheaperinference.com/mcp`. To make model requests, use `https://api.cheaperinference.com/v1`.
 
-## Install
+## Use Cheaper Inference in an app or agent
+
+[Create an API key](https://platform.cheaperinference.com/dashboard/keys) and set `CHEAPER_INFERENCE_API_KEY` on the server. Find exact model IDs and current prices in the [public JSON catalog](https://api.cheaperinference.com/public/models). You can read it without an account.
+
+| Client | Setup |
+| --- | --- |
+| OpenCode | [Generate a provider configuration](integrations/opencode/) from the catalog. |
+| OmniRoute | Choose [Cheaper Inference](https://github.com/cheaper-inference/OmniRoute/blob/HEAD/docs/reference/PROVIDER_REFERENCE.md) in Providers, add your key and refresh models. The alias is `cinf`. |
+| OpenClaw | [Install the provider](integrations/openclaw/) and discover models with your key. |
+| LiteLLM | [Generate a proxy configuration](integrations/litellm/) with token pricing. |
+| Vercel AI SDK | [Use the TypeScript client](integrations/vercel-ai-sdk/) for text or streaming. |
+| Pricing directories | [Export dated prices](integrations/aggregators/) for GenAI Prices or LLM Prices. |
+
+## Install the coding agent skill
+
+```sh
+npx skills add cheaper-inference/cheaper-inference-plugin --skill cheaper-inference
+```
+
+Ask your agent to find streaming models with tool support or configure your app with a specific model. The [skill](skills/cheaper-inference/SKILL.md) includes an anonymous catalog lookup. To try it from a checkout with Node.js 20 or newer, run `node skills/cheaper-inference/scripts/models.mjs --tools --stream`.
+
+## Connect your account with MCP
+
+Find the remote server in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=cheaperinference) and [Glama](https://glama.ai/mcp/connectors/com.cheaperinference/mcp).
 
 You need a Cheaper Inference account.
 

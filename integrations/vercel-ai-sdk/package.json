@@ -1,0 +1,16 @@
+{
+  "name": "cheaper-inference-vercel-ai-sdk-example",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "models": "node example.ts",
+    "chat": "node example.ts chat",
+    "test": "node --test provider.test.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.97",
+    "ai": "^7.0.186",
+    "zod": "^4.1.8"
+  }
+}

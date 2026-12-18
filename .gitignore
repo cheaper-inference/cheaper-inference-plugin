@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+integrations/aggregators/staging/
+integrations/litellm/ci.yaml
+integrations/litellm/cheaperinference.json

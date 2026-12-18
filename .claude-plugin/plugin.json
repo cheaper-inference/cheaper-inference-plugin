@@ -1,7 +1,7 @@
 {
   "name": "cheaper-inference",
   "displayName": "Cheaper Inference",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
   "author": {
     "name": "Cheaper Inference",
