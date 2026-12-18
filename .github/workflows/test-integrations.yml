@@ -19,6 +19,12 @@ jobs:
           package-manager-cache: false
       - name: Catalog and pricing tests
         run: node --test test/*.test.mjs tests/*.test.mjs integrations/{opencode,aggregators}/*.test.mjs integrations/openclaw/catalog.test.js
+      - name: Register both Cheaper Inference models in the LLM CLI
+        working-directory: integrations/llm
+        run: |
+          python3 -m venv "$RUNNER_TEMP/llm"
+          "$RUNNER_TEMP/llm/bin/python" -m pip install llm==0.38
+          "$RUNNER_TEMP/llm/bin/python" -m unittest -v test_registration
       - name: Check skill discovery
         env:
           DISABLE_TELEMETRY: '1'

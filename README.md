@@ -26,6 +26,7 @@ The audit never starts inference. The hosted MCP tool `start_free_benchmark` ret
 | OpenClaw | [Install the provider](integrations/openclaw/) and discover models with your key. |
 | LiteLLM | [Generate a proxy configuration](integrations/litellm/) with token pricing. |
 | Vercel AI SDK | [Use the TypeScript client](integrations/vercel-ai-sdk/) for text or streaming. |
+| LLM CLI | [Register Cheaper Inference models](integrations/llm/) in Simon Willison’s LLM. |
 | Pricing directories | [Export dated prices](integrations/aggregators/) for GenAI Prices or LLM Prices. |
 
 ## Install the coding agent skill
