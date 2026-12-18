@@ -7,11 +7,33 @@ Use your [Cheaper Inference](https://www.cheaperinference.com) account from your
 - search the docs
 - optimize prompts with Prompt Studio
 
-This repository holds only the install files. The server runs at `https://api.cheaperinference.com/mcp`.
+## Reduce AI Costs
 
-## Install
+[Reduce AI Costs](skills/reduce-ai-costs/SKILL.md) is an open-source agent skill. It scans an application locally, checks model IDs, SDKs, endpoints and features against [live prices](https://api.cheaperinference.com/public/models), and estimates monthly savings. The audit requires Node.js 18.3+ and works without an account or API key.
 
-You need a Cheaper Inference account.
+```sh
+npx skills add cheaper-inference/cheaper-inference-plugin --skill reduce-ai-costs
+```
+
+Ask your coding agent to “Use Reduce AI Costs to review this app and tell me which models are worth switching.” Provide [token counts and current spend](skills/reduce-ai-costs/references/usage.md) for a monthly estimate. Without usage, the report compares rates per million tokens.
+
+For example, a workload costing $10,800/month at current rates and $7,560/month at the quoted rates would save **$3,240/month (30%)**. Your result depends on the actual models, token mix, contract and rates at audit time.
+
+The scanner recognizes common JavaScript, TypeScript and Python calls. It skips hidden directories, dependencies, generated output, tests, examples and symlinks. It never runs the application. The only network request in the default audit downloads the full catalog. Source, prompts and billing data stay local to the helper. The optional MCP file check sends complete approved files to Cheaper Inference.
+
+From a checkout, run the CLI or its offline tests directly.
+
+```sh
+node skills/reduce-ai-costs/scripts/audit.mjs --root /path/to/app
+node skills/reduce-ai-costs/scripts/audit.mjs --root /path/to/app --usage /path/to/usage.json
+node --test test/*.test.mjs
+```
+
+Use `--scan-only` for an offline inventory or `--catalog FILE` for offline pricing. A [free local benchmark](skills/reduce-ai-costs/references/next-steps.md) reprices a token-only sample. Live tests may incur charges. The audit leaves your application unchanged.
+
+## Install the MCP server
+
+Account tools require a Cheaper Inference account. The server runs at `https://api.cheaperinference.com/mcp`.
 
 **Claude Code**
 
