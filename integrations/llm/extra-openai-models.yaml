@@ -1,0 +1,10 @@
+- model_id: "cheaper-inference/gpt-5.4-mini"
+  model_name: "gpt-5.4-mini"
+  api_base: "https://api.cheaperinference.com/v1"
+  api_key_name: "cheaper-inference"
+  supports_tools: true
+- model_id: "cheaper-inference/gpt-5.4"
+  model_name: "gpt-5.4"
+  api_base: "https://api.cheaperinference.com/v1"
+  api_key_name: "cheaper-inference"
+  supports_tools: true
