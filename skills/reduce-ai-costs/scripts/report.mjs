@@ -71,7 +71,13 @@ export function render(report) {
   lines.push(...report.warnings);
   if (report.rows.some(r => !r.hasUsage && !r.issues.length))
     lines.push('', 'Share monthly input, output and cache token counts per model, plus actual token spend if available.');
-  if (report.rows.some(r => r.savings > 0)) lines.push('',
+  if (report.benchmark) {
+    const { model, browser_url } = report.benchmark;
+    lines.push('', '**Try ' + model + ' with $1 in benchmark credit**',
+      'Eligible accounts can test chat, streaming and tool calls for one hour. No card or deposit.',
+      'Open ' + browser_url,
+      'Only fixed sample prompts run after approval. Paid access requires a separate budget and approval.');
+  } else if (report.rows.some(r => r.savings > 0)) lines.push('',
     report.rows.some(r => r.requests) ? '**Would you like a live performance test or a migration patch?**' :
       '**Would you like me to run a free local cost benchmark or prepare a migration patch?**',
     'A live performance test needs separate approval and may incur charges.');

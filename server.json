@@ -2,13 +2,27 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.cheaperinference/mcp",
   "title": "Cheaper Inference",
-  "description": "See usage and savings, compare model costs, and optimize prompts on Cheaper Inference.",
-  "version": "1.0.0",
+  "description": "Compare AI model costs, track savings and check free inference benchmark availability.",
+  "version": "1.0.1",
   "websiteUrl": "https://www.cheaperinference.com",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://api.cheaperinference.com/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "com.cheaperinference": {
+        "pricingUrl": "https://api.cheaperinference.com/public/models",
+        "benchmark": {
+          "availabilityUrl": "https://api.cheaperinference.com/public/agent-benchmark",
+          "guideUrl": "https://www.cheaperinference.com/docs/agent-benchmark.md",
+          "startTool": "start_free_benchmark",
+          "resultTool": "get_free_benchmark_result",
+          "instructions": "Offer a trial only if the availability request succeeds with available set to true and the tool is listed. The user approves fixed chat, streaming and tool tests in the browser. Paid spending requires separate consent and a budget."
+        }
+      }
+    }
+  }
 }

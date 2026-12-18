@@ -9,6 +9,12 @@ Use your [Cheaper Inference](https://www.cheaperinference.com) account from your
 
 The hosted MCP server runs at `https://api.cheaperinference.com/mcp`. To make model requests, use `https://api.cheaperinference.com/v1`.
 
+## Test a model before funding an account
+
+If the live catalog flags a trial for a model that could save you money, the audit includes a browser link. Eligible users can approve $1 in benchmark credit for one hour. Three fixed prompts test chat, streaming and tool calls. You see the measured cost and latency without a deposit, card or API key to copy. Ongoing spending requires a separate approval and monthly budget.
+
+The audit never starts inference. The hosted MCP tool `start_free_benchmark` returns a browser approval link when available. Ask your agent to [check availability](https://api.cheaperinference.com/public/agent-benchmark) and [run the trial after approval](skills/reduce-ai-costs/references/next-steps.md#try-the-model-with-benchmark-credits). The local token replay works even when the live trial is unavailable.
+
 ## Use Cheaper Inference in an app or agent
 
 [Create an API key](https://platform.cheaperinference.com/dashboard/keys) and set `CHEAPER_INFERENCE_API_KEY` on the server. Find exact model IDs and current prices in the [public JSON catalog](https://api.cheaperinference.com/public/models). You can read it without an account.
