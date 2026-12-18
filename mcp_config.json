@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "cheaper-inference": {
-      "url": "https://api.cheaperinference.com/mcp",
-      "oauth": {}
-    }
-  }
-}
