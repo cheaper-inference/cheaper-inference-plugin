@@ -28,6 +28,10 @@ The audit never starts inference. The hosted MCP tool `start_free_benchmark` ret
 | Vercel AI SDK | [Use the TypeScript client](integrations/vercel-ai-sdk/) for text or streaming. |
 | Pricing directories | [Export dated prices](integrations/aggregators/) for GenAI Prices or LLM Prices. |
 
+## Build a voice agent
+
+[Use the Pipecat service](integrations/pipecat/) for the language model in a voice pipeline. Speech recognition and synthesis stay with the services you already use.
+
 ## Install the coding agent skill
 
 ```sh
