@@ -1,0 +1,21 @@
+{
+  "name": "custom_cheaper_inference",
+  "engine": "openai",
+  "display_name": "Cheaper Inference",
+  "description": "Streaming chat and tool calling using a Cheaper Inference API key.",
+  "api_key_env": "CHEAPER_INFERENCE_API_KEY",
+  "base_url": "https://api.cheaperinference.com/v1/chat/completions",
+  "models": [
+    {
+      "name": "gpt-5.4-mini",
+      "context_limit": 400000
+    },
+    {
+      "name": "gpt-5.4",
+      "context_limit": 1050000
+    }
+  ],
+  "dynamic_models": false,
+  "supports_streaming": true,
+  "requires_auth": true
+}
