@@ -1,6 +1,6 @@
 {
   "name": "cheaper-inference",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Audit AI costs in your codebase, compare live model rates, check compatibility and optimize prompts with Cheaper Inference.",
   "mcpServers": {
     "cheaper-inference": {

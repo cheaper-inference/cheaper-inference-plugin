@@ -1,0 +1,18 @@
+{
+  "name": "@cheaper-inference/openclaw-provider",
+  "version": "0.1.0",
+  "description": "Cheaper Inference chat models and live pricing for OpenClaw",
+  "type": "module",
+  "files": ["index.js", "catalog.js", "openclaw.plugin.json", "README.md"],
+  "scripts": {
+    "test": "node --test catalog.test.js",
+    "test:host": "node --test host.check.js"
+  },
+  "peerDependencies": { "openclaw": ">=2026.12.14" },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "providers": ["cheaper-inference"],
+    "compat": { "pluginApi": ">=2026.12.14", "minGatewayVersion": "2026.12.14" },
+    "build": { "openclawVersion": "2026.12.14" }
+  }
+}

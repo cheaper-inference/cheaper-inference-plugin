@@ -1,0 +1,29 @@
+{
+  "id": "cheaper-inference",
+  "name": "Cheaper Inference",
+  "description": "Discover chat models and customer prices with your Cheaper Inference API key.",
+  "categories": ["models"],
+  "providers": ["cheaper-inference"],
+  "providerNames": { "cheaper-inference": "Cheaper Inference" },
+  "setup": {
+    "providers": [
+      { "id": "cheaper-inference", "envVars": ["CHEAPER_INFERENCE_API_KEY"] }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "cheaper-inference",
+      "method": "api-key",
+      "choiceId": "cheaper-inference-api-key",
+      "choiceLabel": "Cheaper Inference API key",
+      "groupId": "cheaper-inference",
+      "groupLabel": "Cheaper Inference",
+      "optionKey": "cheaperInferenceApiKey",
+      "cliFlag": "--cheaper-inference-api-key",
+      "cliOption": "--cheaper-inference-api-key <key>",
+      "cliDescription": "Cheaper Inference API key"
+    }
+  ],
+  "modelCatalog": { "discovery": { "cheaper-inference": "runtime" } },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

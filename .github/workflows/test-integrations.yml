@@ -1,0 +1,41 @@
+name: Integration checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  integrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Catalog and pricing tests
+        run: node --test test/*.test.mjs tests/*.test.mjs integrations/{opencode,aggregators}/*.test.mjs integrations/openclaw/catalog.test.js
+      - name: Check skill discovery
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: npx --yes skills@1.11.0 add . --list | grep -F cheaper-inference
+      - name: LiteLLM deployment generation
+        working-directory: integrations/litellm
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install PyYAML==6.0.3
+          "$RUNNER_TEMP/venv/bin/python" -m unittest test_sync
+      - name: AI SDK chat and streaming
+        working-directory: integrations/vercel-ai-sdk
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Register with the OpenClaw SDK
+        working-directory: integrations/openclaw
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund openclaw@2026.12.14
+          npm run test:host

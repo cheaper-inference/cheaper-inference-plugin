@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "cheaperinference": {
+      "env": ["CHEAPER_INFERENCE_API_KEY", "CHEAPERINFERENCE_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://api.cheaperinference.com/v1" },
+      "discovery": { "format": "openai" }
+    }
+  }
+}
