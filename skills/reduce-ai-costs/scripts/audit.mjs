@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { scan } from './scan.mjs';
-import { compare, validateUsage } from './compare.mjs';
+import { benchmarkOffer, compare, validateUsage } from './compare.mjs';
 import { render } from './report.mjs';
 
 const source = 'https://api.cheaperinference.com/public/models';
@@ -28,7 +28,7 @@ async function live() {
     headers: { accept: 'application/json' },
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  try { return await res.json(); } catch { throw new Error('Invalid public catalog response.'); }
+  try { return { catalog: await res.json(), headers: res.headers }; } catch { throw new Error('Invalid public catalog response.'); }
 }
 
 async function main() {
@@ -44,9 +44,10 @@ async function main() {
   let result = { ...inventory, source: null };
   if (!args['scan-only']) {
     try {
-      const catalog = args.catalog ? await load(args.catalog) : await live();
+      const { catalog, headers } = args.catalog ? { catalog: await load(args.catalog) } : await live();
       result = { ...compare(inventory, catalog, usage),
         source: args.catalog ? 'Local snapshot' : source + ' at ' + new Date().toISOString() };
+      result.benchmark = benchmarkOffer(headers, catalog, result.rows);
     } catch (err) {
       result.warnings.push('Pricing unavailable. ' + err.message + ' No savings calculated.');
       process.exitCode = 2;

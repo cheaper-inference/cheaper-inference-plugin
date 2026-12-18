@@ -7,7 +7,7 @@
     {
       "name": "cheaper-inference",
       "source": "./",
-      "description": "Audit AI costs in your codebase, compare live model rates, check compatibility and optimize prompts with Cheaper Inference."
+      "description": "Audit AI costs, compare model prices, check for a free live benchmark and optimize prompts with Cheaper Inference."
     }
   ],
   "description": "Cheaper Inference for Claude Code."

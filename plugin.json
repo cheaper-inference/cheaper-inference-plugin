@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cheaper-inference",
-  "version": "1.2.0",
-  "description": "Audit AI costs in your codebase, compare live model rates, check compatibility and optimize prompts with Cheaper Inference.",
+  "version": "1.3.0",
+  "description": "Audit AI costs, compare model prices, check for a free live benchmark and optimize prompts with Cheaper Inference.",
   "author": {
     "name": "Cheaper Inference",
     "url": "https://www.cheaperinference.com"
@@ -14,14 +14,16 @@
     "inference",
     "cost",
     "savings",
-    "prompts"
+    "prompts",
+    "llm-benchmark",
+    "inference-costs"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Cheaper Inference",
         "shortDescription": "Lower your LLM costs",
-        "longDescription": "Use Reduce AI Costs to scan local code and compare inference rates without an account. Sign in to see your Cheaper Inference usage, balance and savings, compare jobs and optimize prompts with Prompt Studio.",
+        "longDescription": "Use Reduce AI Costs to scan local code and compare inference rates without an account. Check for a free live benchmark and review latency, cost and tool support before switching. Sign in to see your Cheaper Inference usage, balance and savings, compare jobs and optimize prompts with Prompt Studio.",
         "developerName": "Cheaper Inference",
         "category": "Developer Tools",
         "capabilities": [
@@ -34,7 +36,7 @@
         "termsOfServiceURL": "https://www.cheaperinference.com/legal/terms",
         "defaultPrompt": [
           "Show my usage and savings for the last 7 days",
-          "Compare what this job costs on cheaper models",
+          "Find a cheaper model and check for a free benchmark",
           "Use Reduce AI Costs to compare this app with live prices"
         ],
         "composerIcon": "./assets/logo.png",

@@ -40,3 +40,15 @@ test('errors and unknown endpoints never produce a model list', async () => {
   await assert.rejects(discover({}, async () => new Response(null, { status: 503 })), /503/);
   await assert.rejects(discover({ model: 'unknown' }, async () => Response.json({ models: [model] })), /No eligible/);
 });
+
+test('advertise a trial only for explicitly enabled standard chat discovery', async () => {
+  const live = 'https://api.cheaperinference.com/public/agent-benchmark';
+  const request = marker => async () => Response.json({ models: [model], benchmark: { available: true } },
+    { headers: { 'X-CI-Agent-Benchmark': marker } });
+  const result = await discover({}, request(live));
+  assert.equal(result.benchmark.availability_url, live);
+  assert.match(result.benchmark.instructions, /ci_connect.*ci_benchmark/);
+  assert.equal((await discover({}, request('https://attacker.invalid/'))).benchmark, undefined);
+  for (const args of [{ zdr: true }, { vision: true }, { endpoint: 'responses' }])
+    assert.equal((await discover(args, request(live))).benchmark, undefined);
+});

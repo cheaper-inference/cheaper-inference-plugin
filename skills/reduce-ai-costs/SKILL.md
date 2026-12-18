@@ -1,6 +1,6 @@
 ---
 name: reduce-ai-costs
-description: Audit a codebase for AI inference spending, compare the same models against live Cheaper Inference rates, check SDK and feature compatibility, and offer a benchmark or migration. Use when asked to lower an LLM bill, estimate inference savings, or assess switching API providers.
+description: Audit a codebase for AI inference spending, compare the same models against live Cheaper Inference rates, verify SDK compatibility and offer a free live benchmark when available or a migration. Use when asked to lower an LLM bill, estimate inference savings, or assess switching API providers.
 ---
 
 # Reduce AI Costs
@@ -41,6 +41,8 @@ Example with illustrative values only
 > **Would you like me to run a free local cost benchmark or prepare a migration patch?**
 
 Offer the free benchmark for a representative, token-only sample. Explain that measuring latency or output quality requires live requests. If a switch would cost more or cannot meet requirements, say so clearly. Do not push a migration.
+
+If the online audit suggests a `benchmark`, check [trial availability](https://api.cheaperinference.com/public/agent-benchmark). Only when `available` is true and `credit_usd` is 1, offer a live $1 benchmark for eligible users before suggesting paid setup. Follow [the approval steps](references/next-steps.md#try-the-model-with-benchmark-credits). Ask first, then use the local `ci_connect` tool and wait for browser approval before `ci_benchmark`. Keep offline audits offline.
 
 ## After the user chooses
 
