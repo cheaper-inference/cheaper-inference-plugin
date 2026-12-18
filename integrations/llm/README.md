@@ -4,7 +4,7 @@ Register the provider under its own model IDs. Existing OpenAI models, credentia
 
 ## Install
 
-Use a current [LLM](https://github.com/simonw/llm) release with [OpenAI-compatible endpoint support](https://llm.datasette.io/en/stable/openai-models.html). Create a [Cheaper Inference API key](https://www.cheaperinference.com/dashboard/keys) with a spending limit. Store it under its own name at the interactive prompt.
+Use [LLM](https://github.com/simonw/llm) **0.37.2 or newer** for [isolated custom endpoint credentials](https://github.com/simonw/llm/blob/main/docs/changelog.md#0372-2026-11-11) and [OpenAI-compatible endpoint support](https://llm.datasette.io/en/stable/openai-models.html). Create a [Cheaper Inference API key](https://www.cheaperinference.com/dashboard/keys) with a spending limit. Store it under its own name at the interactive prompt.
 
 ```sh
 llm keys set cheaper-inference
