@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Catalog and pricing tests
-        run: node --test tests/*.test.mjs integrations/{opencode,aggregators}/*.test.mjs integrations/openclaw/catalog.test.js
+        run: node --test test/*.test.mjs tests/*.test.mjs integrations/{opencode,aggregators}/*.test.mjs integrations/openclaw/catalog.test.js
       - name: Check skill discovery
         env:
           DISABLE_TELEMETRY: '1'

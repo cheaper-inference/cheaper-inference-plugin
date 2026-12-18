@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "cheaper-inference",
   "displayName": "Cheaper Inference",
-  "version": "1.1.0",
-  "description": "See your Cheaper Inference usage and savings, compare model costs, and optimize prompts from your coding tool.",
+  "version": "1.2.0",
+  "description": "Audit AI costs in your codebase, compare live model rates, check compatibility and optimize prompts with Cheaper Inference.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show my usage and savings for the last 7 days",
     "Compare what this job costs on cheaper models",
-    "Find prompts in this repo that could be cheaper"
+    "Use Reduce AI Costs to compare this app with live prices"
   ],
   "author": {
     "name": "Cheaper Inference",
